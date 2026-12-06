@@ -3,7 +3,7 @@ import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('../dist', import.meta.url)));
-const site = 'https://rodri-oliveira-dev.github.io';
+const site = 'https://rodrioliveira.com';
 const base = '/complexity-analyzers/';
 const htmlFiles = [];
 
@@ -60,10 +60,35 @@ for (const file of htmlFiles) {
     if (language === currentLanguage && alternate !== canonical) failures.push(`${path}: current-language alternate must equal canonical`);
   }
   if (attr(html, 'property', 'og:image') !== `${site}${base}social-preview.png`) failures.push(`${path}: invalid Open Graph image`);
+  if (attr(html, 'property', 'og:url') !== expectedCanonical) failures.push(`${path}: invalid Open Graph URL`);
+  if (attr(html, 'name', 'twitter:image') !== `${site}${base}social-preview.png`) failures.push(`${path}: invalid Twitter image`);
   if (attr(html, 'name', 'twitter:card') !== 'summary_large_image') failures.push(`${path}: invalid Twitter card`);
   const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1];
   if (!jsonLd) failures.push(`${path}: missing JSON-LD`);
-  else { try { JSON.parse(jsonLd); } catch { failures.push(`${path}: invalid JSON-LD`); } }
+  else {
+    try {
+      const graph = JSON.parse(jsonLd)['@graph'];
+      const node = (type) => graph.find((item) => [].concat(item['@type']).includes(type));
+      const portal = `${site}${base}`;
+      for (const [type, id] of [['WebSite', 'website'], ['SoftwareSourceCode', 'software']]) {
+        const item = node(type);
+        if (item?.url !== portal || item?.['@id'] !== `${portal}#${id}`) failures.push(`${path}: invalid JSON-LD ${type} URL or ID`);
+      }
+      const home = currentLanguage === 'pt-BR' ? `${portal}pt-br/` : portal;
+      if (expectedCanonical !== home) {
+        const article = node('TechArticle');
+        const breadcrumb = node('BreadcrumbList');
+        const items = breadcrumb?.itemListElement;
+        const section = expectedCanonical.slice(home.length).split('/')[0];
+        if (article?.url !== expectedCanonical || article?.['@id'] !== `${expectedCanonical}#article` ||
+            article?.image !== `${portal}social-preview.png` || article?.about?.['@id'] !== `${portal}#software` ||
+            article?.isPartOf?.['@id'] !== `${portal}#website`) failures.push(`${path}: invalid JSON-LD article URLs`);
+        if (breadcrumb?.['@id'] !== `${expectedCanonical}#breadcrumb` || !Array.isArray(items) ||
+            ![2, 3].includes(items.length) || items[0]?.item !== home || items.at(-1)?.item !== expectedCanonical ||
+            (items.length === 3 && items[1]?.item !== `${home}${section}/`)) failures.push(`${path}: invalid localized breadcrumb URLs`);
+      }
+    } catch { failures.push(`${path}: invalid JSON-LD`); }
+  }
 }
 
 try {
