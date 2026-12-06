@@ -1,6 +1,6 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 
-const siteUrl = 'https://rodri-oliveira-dev.github.io/complexity-analyzers/';
+const siteUrl = 'https://rodrioliveira.com/complexity-analyzers/';
 const repositoryUrl = 'https://github.com/rodri-oliveira-dev/complexity-analyzers';
 const imageUrl = `${siteUrl}social-preview.png`;
 
