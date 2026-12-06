@@ -2,7 +2,7 @@
 
 This directory contains the static Astro + Starlight portal for the Analyzer, CLI, and MCP products plus the separately maintained Complexity Analysis GitHub Action. English is served at `/complexity-analyzers/` and Brazilian Portuguese at `/complexity-analyzers/pt-br/`.
 
-The planned production URL is `https://rodri-oliveira-dev.github.io/complexity-analyzers/`. Do not describe the portal as published until the GitHub Pages deployment job succeeds.
+The planned production URL is `https://rodrioliveira.com/complexity-analyzers/`. Do not describe the portal as published until the GitHub Pages deployment job succeeds.
 
 ## Requirements
 
