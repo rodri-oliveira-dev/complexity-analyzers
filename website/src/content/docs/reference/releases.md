@@ -23,4 +23,4 @@ The [MCP 1.0.1 GitHub Release](https://github.com/rodri-oliveira-dev/complexity-
 
 Analyzer `1.6.2`, CLI `1.0.2` and MCP `1.0.2` are prepared for independent releases. See the [MCP 1.0.2 preparation note](/complexity-analyzers/reference/releases/mcp-1-0-2/). Verify package and registry availability before installing these versions.
 
-This portal is planned for `https://rodri-oliveira-dev.github.io/complexity-analyzers/`. Do not treat that URL as deployed until the GitHub Pages workflow completes successfully.
+This portal is planned for `https://rodrioliveira.com/complexity-analyzers/`. Do not treat that URL as deployed until the GitHub Pages workflow completes successfully.
