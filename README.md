@@ -13,7 +13,7 @@ English | [Português (Brasil)](README.pt-BR.md)
 
 ## Documentation portal
 
-The project's official bilingual documentation portal is planned for [rodri-oliveira-dev.github.io/complexity-analyzers](https://rodri-oliveira-dev.github.io/complexity-analyzers/). Until the GitHub Pages deployment is confirmed, use the versioned documentation in this repository as the authoritative source.
+The project's official bilingual documentation portal is planned for [rodrioliveira.com/complexity-analyzers](https://rodrioliveira.com/complexity-analyzers/). Until the GitHub Pages deployment is confirmed, use the versioned documentation in this repository as the authoritative source.
 
 The ecosystem has four integration surfaces:
 

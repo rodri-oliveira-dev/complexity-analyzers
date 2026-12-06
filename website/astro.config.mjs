@@ -5,7 +5,7 @@ import starlight from '@astrojs/starlight';
 const repository = 'https://github.com/rodri-oliveira-dev/complexity-analyzers';
 
 export default defineConfig({
-  site: 'https://rodri-oliveira-dev.github.io',
+  site: 'https://rodrioliveira.com',
   base: '/complexity-analyzers',
   trailingSlash: 'always',
   // Preserve the CSS specificity used before Starlight 0.43.
