@@ -13,7 +13,7 @@
 
 ## Portal de documentação
 
-O portal bilíngue oficial do projeto está planejado para [rodri-oliveira-dev.github.io/complexity-analyzers](https://rodri-oliveira-dev.github.io/complexity-analyzers/). Até a confirmação do deploy no GitHub Pages, use a documentação versionada neste repositório como fonte autoritativa.
+O portal bilíngue oficial do projeto está planejado para [rodrioliveira.com/complexity-analyzers](https://rodrioliveira.com/complexity-analyzers/). Até a confirmação do deploy no GitHub Pages, use a documentação versionada neste repositório como fonte autoritativa.
 
 O ecossistema possui quatro formas de integração:
 
