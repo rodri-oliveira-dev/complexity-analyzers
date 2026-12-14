@@ -26,16 +26,16 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
-    "@astrojs/starlight": "0.43.2",
-    "astro": "7.4.14",
+    "@astrojs/starlight": "0.43.3",
+    "astro": "7.5.0",
     "sharp": "0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@cspell/dict-pt-br": "2.4.4",
     "cspell": "10.7.0",
-    "html-validate": "11.25.0",
-    "lighthouse": "13.7.0",
+    "html-validate": "11.28.0",
+    "lighthouse": "13.8.0",
     "pa11y-ci": "5.0.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
